@@ -1,50 +1,273 @@
 <!doctype html>
 <html lang="ms">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123b2b">
-<title>Portal Paparan Poster PULADA</title>
-<style>
-:root{--green:#123b2b;--gold:#c6a45a;--ink:#17231d;--muted:#647168}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f5f2;color:var(--ink)}
-header{background:linear-gradient(135deg,#0d2e22,#1c513b);color:white;padding:34px 18px;text-align:center;border-bottom:5px solid var(--gold)}
-header .eyebrow{letter-spacing:2px;font-size:12px;color:#e4d2a3;font-weight:bold}
-header h1{margin:10px 0 6px;font-size:clamp(24px,4vw,38px)}
-header p{margin:0;color:#e3ebe5;font-size:15px}
-main{max-width:980px;margin:32px auto;padding:0 16px}
-.intro{text-align:center;margin-bottom:22px}.intro h2{font-size:22px;margin:0 0 8px}.intro p{color:var(--muted);margin:0}
-.poster{background:white;border:1px solid #dce3dd;border-radius:16px;padding:18px;box-shadow:0 8px 28px #142b1d12}
-.poster img{display:block;width:100%;height:auto;max-height:1100px;object-fit:contain;border-radius:8px}
-.placeholder{min-height:390px;border:2px dashed #b7c5ba;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;color:#66766b;background:#fafcf9}
-.placeholder strong{font-size:21px;color:var(--green);margin-bottom:8px}
-.note{font-size:13px;color:var(--muted);text-align:center;margin:14px 0 0}
-footer{text-align:center;padding:28px 16px;color:#68756c;font-size:12px}
-@media(max-width:600px){header{padding:28px 14px}.poster{padding:10px}.placeholder{min-height:280px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b2b">
+  <title>Portal Paparan Poster PULADA</title>
+
+  <style>
+    :root {
+      --green: #123b2b;
+      --gold: #c6a45a;
+      --ink: #17231d;
+      --muted: #647168;
+      --paper: #ffffff;
+      --background: #f3f5f2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--background);
+    }
+
+    header {
+      padding: 34px 18px;
+      color: #ffffff;
+      text-align: center;
+      background: linear-gradient(135deg, #0d2e22, #1c513b);
+      border-bottom: 5px solid var(--gold);
+    }
+
+    header .eyebrow {
+      color: #e4d2a3;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    header h1 {
+      margin: 10px 0 0;
+      font-size: clamp(24px, 4vw, 38px);
+    }
+
+    main {
+      width: min(100%, 1680px);
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+
+    .poster-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .poster-card {
+      min-width: 0;
+      margin: 0;
+      padding: 10px;
+      overflow: hidden;
+      background: var(--paper);
+      border: 1px solid #dce3dd;
+      border-radius: 16px;
+      box-shadow: 0 8px 28px rgba(20, 43, 29, 0.07);
+    }
+
+    .poster-button {
+      display: block;
+      width: 100%;
+      padding: 0;
+      cursor: zoom-in;
+      background: none;
+      border: 0;
+      border-radius: 10px;
+    }
+
+    .poster-button:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    .poster-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: contain;
+      background: #edf1ed;
+      border-radius: 9px;
+    }
+
+    .poster-title {
+      margin: 10px 4px 2px;
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .missing {
+      display: none;
+      aspect-ratio: 4 / 5;
+      place-items: center;
+      padding: 20px;
+      color: var(--muted);
+      text-align: center;
+      background: #fafcf9;
+      border: 2px dashed #b7c5ba;
+      border-radius: 9px;
+    }
+
+    dialog {
+      width: min(96vw, 1200px);
+      max-height: 96vh;
+      padding: 14px;
+      overflow: hidden;
+      background: #101512;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 16px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+    }
+
+    dialog::backdrop {
+      background: rgba(4, 12, 8, 0.86);
+      backdrop-filter: blur(4px);
+    }
+
+    dialog img {
+      display: block;
+      width: 100%;
+      height: calc(96vh - 28px);
+      object-fit: contain;
+    }
+
+    .close-viewer {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 44px;
+      height: 44px;
+      color: #ffffff;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+    }
+
+    footer {
+      padding: 28px 16px;
+      color: #68756c;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* Telefon besar / tablet kecil */
+    @media (min-width: 560px) {
+      .poster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* Tablet / komputer riba */
+    @media (min-width: 900px) {
+      .poster-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    /* Desktop lebar: kelima-lima poster dalam satu baris */
+    @media (min-width: 1280px) {
+      .poster-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 559px) {
+      header { padding: 26px 14px; }
+      main { margin: 18px auto; padding: 0 10px; }
+      .poster-grid { gap: 14px; }
+      .poster-card { padding: 8px; border-radius: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+  </style>
 </head>
+
 <body>
-<header>
-  <div class="eyebrow">PUSAT LATIHAN TEMPUR TENTERA DARAT</div>
-  <h1>PORTAL PAPARAN POSTER PULADA</h1>
- <!--<p>Saluran paparan poster dan hebahan rasmi</p>-->
-</header>
-<main>
-  <section class="intro">
-    <!--<h2>Poster / Hebahan</h2>-->
-   <!--<p>Sila rujuk poster yang dipaparkan di bawah.</p>-->
-  </section>
-  <section class="poster" aria-label="Paparan poster">
-    <img id="poster" src="assets/poster.jpg" alt="Poster hebahan PULADA"
-         onerror="this.style.display='none';document.getElementById('placeholder').style.display='flex'">
-    <div id="placeholder" class="placeholder" style="display:none">
-      <strong>RUANG PAPARAN POSTER</strong>
-      <span>Poster rasmi akan dipaparkan di sini.</span>
-      <span style="font-size:12px;margin-top:12px">Untuk mengemas kini, gantikan fail <b>assets/poster.jpg</b> dengan poster baharu.</span>
-    </div>
-  </section>
-  <!--<p class="note">Pastikan poster yang diterbitkan telah disahkan untuk hebahan umum.</p>-->
-</main>
-<footer>© PULADA · Portal Paparan Poster</footer>
+  <header>
+    <div class="eyebrow">PUSAT LATIHAN TEMPUR TENTERA DARAT</div>
+    <h1>PORTAL PAPARAN POSTER PULADA</h1>
+    <p hidden>Saluran paparan poster dan hebahan rasmi</p>
+  </header>
+
+  <main>
+    <section class="poster-grid" aria-label="Galeri poster PULADA">
+      <figure class="poster-card">
+        <button class="poster-button" type="button" aria-label="Besarkan Poster 1">
+          <img src="assets/poster1.jpg" alt="Poster hebahan PULADA 1">
+          <span class="missing">Fail assets/poster1.jpg belum dimasukkan.</span>
+        </button>
+        <figcaption class="poster-title">Poster 1</figcaption>
+      </figure>
+
+      <figure class="poster-card">
+        <button class="poster-button" type="button" aria-label="Besarkan Poster 2">
+          <img src="assets/poster2.jpg" alt="Poster hebahan PULADA 2">
+          <span class="missing">Fail assets/poster2.jpg belum dimasukkan.</span>
+        </button>
+        <figcaption class="poster-title">Poster 2</figcaption>
+      </figure>
+
+      <figure class="poster-card">
+        <button class="poster-button" type="button" aria-label="Besarkan Poster 3">
+          <img src="assets/poster3.jpg" alt="Poster hebahan PULADA 3">
+          <span class="missing">Fail assets/poster3.jpg belum dimasukkan.</span>
+        </button>
+        <figcaption class="poster-title">Poster 3</figcaption>
+      </figure>
+
+      <figure class="poster-card">
+        <button class="poster-button" type="button" aria-label="Besarkan Poster 4">
+          <img src="assets/poster4.jpg" alt="Poster hebahan PULADA 4">
+          <span class="missing">Fail assets/poster4.jpg belum dimasukkan.</span>
+        </button>
+        <figcaption class="poster-title">Poster 4</figcaption>
+      </figure>
+
+      <figure class="poster-card">
+        <button class="poster-button" type="button" aria-label="Besarkan Poster 5">
+          <img src="assets/poster5.jpg" alt="Poster hebahan PULADA 5">
+          <span class="missing">Fail assets/poster5.jpg belum dimasukkan.</span>
+        </button>
+        <figcaption class="poster-title">Poster 5</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <dialog id="posterViewer" aria-label="Paparan penuh poster">
+    <button class="close-viewer" type="button" aria-label="Tutup paparan">&times;</button>
+    <img id="viewerImage" src="" alt="">
+  </dialog>
+
+  <footer>&copy; PULADA &middot; Portal Paparan Poster</footer>
+
+  <script>
+    const viewer = document.getElementById('posterViewer');
+    const viewerImage = document.getElementById('viewerImage');
+    const closeViewer = document.querySelector('.close-viewer');
+
+    document.querySelectorAll('.poster-card img').forEach((image) => {
+      image.addEventListener('error', () => {
+        image.style.display = 'none';
+        image.nextElementSibling.style.display = 'grid';
+        image.closest('.poster-button').disabled = true;
+      });
+
+      image.closest('.poster-button').addEventListener('click', () => {
+        viewerImage.src = image.src;
+        viewerImage.alt = image.alt;
+        viewer.showModal();
+      });
+    });
+
+    closeViewer.addEventListener('click', () => viewer.close());
+
+    viewer.addEventListener('click', (event) => {
+      if (event.target === viewer) viewer.close();
+    });
+  </script>
 </body>
 </html>
