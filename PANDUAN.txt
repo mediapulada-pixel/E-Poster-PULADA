@@ -1,0 +1,23 @@
+PORTAL PAPARAN POSTER PULADA — PANDUAN PENERBITAN PERCUMA
+
+Kandungan:
+- index.html: halaman paparan poster
+- assets/poster.jpg: gantikan dengan poster rasmi (nama fail mesti kekal poster.jpg)
+
+PENERBITAN PERCUMA MENGGUNAKAN GITHUB PAGES
+1. Daftar/log masuk di https://github.com
+2. Cipta repository baharu, contoh: portal-poster-pulada
+3. Muat naik index.html dan folder assets (berserta poster.jpg jika sudah ada).
+4. Buka Settings > Pages.
+5. Pada Build and deployment, pilih Deploy from a branch.
+6. Pilih branch main dan folder /(root), kemudian Save.
+7. Tunggu sehingga GitHub memaparkan alamat laman, biasanya:
+   https://NAMA-PENGGUNA.github.io/portal-poster-pulada/
+
+PENTING:
+- Pautan awam sebenar hanya wujud selepas laman diterbitkan dalam akaun GitHub.
+- Selepas URL sebenar diperoleh, jana QR menggunakan URL itu. Jangan gunakan QR yang menunjuk ke alamat contoh.
+- Untuk menukar poster pada masa hadapan, gantikan assets/poster.jpg dengan fail baharu yang dinamakan poster.jpg dan muat naik semula.
+
+KOD QR:
+Selepas URL GitHub Pages diterima, QR boleh dijana dengan mengekod URL tersebut.
